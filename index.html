@@ -14,12 +14,37 @@
 .listen:hover,.listen:focus-visible{color:white}
 @media(max-width:370px),(min-width:651px) and (max-width:745px){.listen{flex-direction:column;gap:0}.listen [lang=en]{border:0;padding:0}}
 </style>
-<progress aria-label="কতটা পড়া হল" max="1" value="0"></progress><header><div><small>THE LAST TABLE</small><h1>এক কাপ<br>অ্যাবোমিনেশন</h1><div style="margin-bottom:8px">চুপ কথা · রিরির গান</div><a class="listen" href="https://youtu.be/LjiTp-4cscU"><span>ইউটিউবে শুনুন</span><span lang="en">Listen on YouTube ↗</span></a></div><img src="two-cups.jpg" alt="বৃষ্টিভেজা কলকাতার জানলার ধারে কাঠের টেবিলে দুটো কাপ, বই আর চশমা"></header><style>
+<progress aria-label="কতটা পড়া হল" max="1" value="0"></progress><header><div><small>THE LAST TABLE</small><h1>এক কাপ<br>অ্যাবোমিনেশন</h1><div style="margin-bottom:8px">চুপ কথা · রিরির গান</div><a class="listen" href="https://youtu.be/LjiTp-4cscU" target="_blank" rel="noopener"><span>ইউটিউবে শুনুন</span><span lang="en">Listen on YouTube ↗</span></a></div><img src="two-cups.jpg" alt="বৃষ্টিভেজা কলকাতার জানলার ধারে কাঠের টেবিলে দুটো কাপ, বই আর চশমা"></header><style>
 nav{position:sticky;top:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;background:inherit;padding:12px 0;border-bottom:1px solid #aa905d55}
 button{color:inherit;border:1px solid #ac945e77;border-radius:18px;padding:5px 12px;background:transparent;font:16px 'Nirmala UI',sans-serif;cursor:pointer}
 button:hover{background:#aa905d22}body.night{background:#101e2c;color:#eae0cb}progress{z-index:1}
+nav{z-index:4}progress{z-index:5;pointer-events:none}
+main{max-width:1060px;margin:46px auto;padding:0 5vw;display:grid;grid-template-columns:minmax(0,680px) 285px;gap:6%;align-items:start}
+article{margin:0;padding:0;min-width:0;overflow-wrap:anywhere}
+article p:first-child{margin-top:0}article p:first-child:first-letter{font-size:1.55em;color:#a06b28}
+article p{scroll-margin-top:110px}body.night article p:first-child:first-letter{color:#ffcd80}
+#rail{grid-column:2;grid-row:1;position:sticky;top:86px;font-size:16px;line-height:1.6;max-height:calc(100dvh - 104px);overflow:auto;scrollbar-width:thin}
+#track{background:#10293e;color:#fff4d8;border-radius:15px;padding:20px}
+#track summary{cursor:pointer;font-weight:bold;font-size:19px}
+#track small{color:#edc389;display:block;font-size:11px;margin-bottom:8px}
+#track p{margin:10px 0}#track .listen{flex-direction:column;gap:0;align-items:start}#track .listen span{border:0;padding:0}
+#credits{border-top:1px solid #ffcd8055;padding-top:12px;color:#eddfca;font-size:14px}
+#chapters{margin-top:16px;padding:14px 0;border-block:1px solid #aa905d66;display:flex;align-items:center;justify-content:space-between}
+#chapters select{background:transparent;color:inherit;font:inherit;border:none;max-width:62%}option{background:white;color:#182b40}
+#chapters button{min-width:40px}button:disabled{opacity:.4;cursor:default}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#12283b;color:#fff4d8;padding:10px 18px;border-radius:12px;font-size:15px;width:min(78vw,380px);z-index:9;text-align:center}
+@media(pointer:fine){article{-webkit-user-select:none;user-select:none}}
+@media(max-width:960px){main{display:flex;flex-direction:column;margin:24px auto;max-width:680px;gap:25px}#rail{width:100%;position:static;max-height:none;overflow:visible}#track{padding:13px 18px}#track small{display:none}#chapters{margin-top:8px;padding:8px 0}article{width:100%}}
+@media(max-width:550px){nav{gap:4px;padding:9px 3px}nav button{font-size:14px;padding:7px 8px}article{line-height:1.8}}
 </style><nav aria-label="পড়ার সেটিংস"><button id="less">অ−</button><button id="more">অ+</button><button id="night">দিন / রাত</button><button id="save">বুকমার্ক রাখি</button><button id="resume" hidden>ফিরে যাই</button></nav>
-<article><p>বৃষ্টির দিনে পার্ক স্ট্রিটে একা একা ঘুরে বেড়ানোর বেশ কয়েকটা অসুবিধে আছে।</p>
+<main><aside id="rail" aria-label="গান ও গল্পের অংশ">
+<details id="track" open><summary><small>THE LAST TABLE &nbsp; / &nbsp; 01</small>চুপ কথা · রিরির গান</summary>
+<p lang="en" style="color:#edc389;font:italic 16px Georgia">Riri’s Song &nbsp; · &nbsp; 04:57</p>
+<p>জানলার ধারের সেই টেবিল থেকে বৃষ্টিভেজা ট্যাক্সি পর্যন্ত, রিরি যে কথাগুলো নীলকে বলতে পারেনি, সেগুলোই এই গান।</p>
+<a class="listen" href="https://youtu.be/LjiTp-4cscU" target="_blank" rel="noopener"><span>ইউটিউবে শুনুন</span><span lang="en">Listen on YouTube ↗</span></a>
+<p id="credits">কথা ও সুর — The Last Table<br>সংগীতায়োজন ও কণ্ঠ — Suno-র সাহায্যে<br>ছবি ও অ্যানিমেশনে AI ব্যবহৃত হয়েছে।</p></details>
+<div id="chapters"><button id="prev" aria-label="আগের অংশ">←</button><select id="part" aria-label="গল্পের অংশ বেছে নিন"></select><button id="next" aria-label="পরের অংশ">→</button></div>
+</aside><div id="notice" role="status" hidden></div><article><p>বৃষ্টির দিনে পার্ক স্ট্রিটে একা একা ঘুরে বেড়ানোর বেশ কয়েকটা অসুবিধে আছে।</p>
 <p>প্রথমত, ছাতা থাকলেও ভিজতে হয়। দ্বিতীয়ত, ভিজে গেলে কোথাও বসে এক কাপ গরম কফি খাওয়ার ইচ্ছে হয়। এবং তৃতীয়ত, সেই একই ইচ্ছেটা কলকাতার আরও অন্তত হাজার পাঁচেক মানুষের একই সময়ে হয়।</p>
 <p>রিয়ার আপাতত তৃতীয় সমস্যাটা চলছে।</p>
 <p>ক্যাফের কাচের দরজাটা ঠেলে ঢুকে একবার চারদিক দেখে নিয়ে ওর মনে হল, আজ বোধহয় দাঁড়িয়ে দাঁড়িয়েই কফি খেতে হবে।</p>
@@ -2647,11 +2672,11 @@ button:hover{background:#aa905d22}body.night{background:#101e2c;color:#eae0cb}pr
 <p>একবার হেসে তাকাও,  </p>
 <p>শহরটা একটু নরম হোক।  </p>
 <p>একবার হাতটা ধরো,  </p>
-<p>বাকি গল্প... নিজেই হোক।</p></article>
+<p>বাকি গল্প... নিজেই হোক।</p></article></main>
 <aside style="background:#0c2339;color:#fff4d8;text-align:center;padding:36px 6vw">
 <small>THE LAST TABLE · 01</small>
 <h2 style="margin:8px 0">চুপ কথা · রিরির গান</h2>
-<a class="listen" href="https://youtu.be/LjiTp-4cscU"><span>ইউটিউবে শুনুন</span><span lang="en">Listen on YouTube ↗</span></a>
+<a class="listen" href="https://youtu.be/LjiTp-4cscU" target="_blank" rel="noopener"><span>ইউটিউবে শুনুন</span><span lang="en">Listen on YouTube ↗</span></a>
 <p style="font-size:16px">কথা ও সুর — The Last Table<br>সংগীতায়োজন ও কণ্ঠ তৈরি হয়েছে Suno-র সাহায্যে।</p>
 <button id="shareStory" hidden>গল্পের লিঙ্ক শেয়ার করি</button>
 </aside>
@@ -2667,30 +2692,35 @@ if(location.protocol==='https:'){
  }catch(e){if(e.name!=='AbortError')prompt('গল্পের লিঙ্ক',url)}
  };
 }
-</script><footer style="max-width:680px;margin:3em auto;padding:2em 6vw;border-top:1px solid #ba9659;font-size:16px">© 2026 The Last Table<br>বিনামূল্যে পড়ুন। বন্ধুদের সঙ্গে এই পাতার লিঙ্ক শেয়ার করুন। পুনঃপ্রকাশের আগে লিখিত অনুমতি নিন। <a style="color:inherit" href="LICENSE.txt">ব্যবহারের শর্ত</a></footer><script>onscroll=()=>document.querySelector('progress').value=scrollY/(document.documentElement.scrollHeight-innerHeight)</script><script>
-const textArea=document.querySelector('article');
-const byId=id=>document.getElementById(id);
-const key='last-table-story-1';
-const paragraphs=[...textArea.querySelectorAll('p')];
-let size=20;
-function resize(delta){
- size=Math.min(34,Math.max(16,size+delta));
- textArea.style.fontSize=size+'px';
+</script><footer style="max-width:680px;margin:3em auto;padding:2em 6vw;border-top:1px solid #ba9659;font-size:16px">© 2026 The Last Table<br>বিনামূল্যে পড়ুন। বন্ধুদের সঙ্গে এই পাতার লিঙ্ক শেয়ার করুন। পুনঃপ্রকাশের আগে লিখিত অনুমতি নিন। <a style="color:inherit" href="LICENSE.txt">ব্যবহারের শর্ত</a></footer><script>const el=id=>document.getElementById(id),story=document.querySelector('article'),bar=document.querySelector('nav');
+const ps=[...story.querySelectorAll('p')],starts=[ps[0],...story.querySelectorAll('hr+p')],pick=el('part');
+const bn=n=>n.toLocaleString('bn-IN');
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+function store(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+let timer;
+function note(t){clearTimeout(timer);el('notice').textContent=t;el('notice').hidden=false;timer=setTimeout(()=>el('notice').hidden=true,3500)}
+el('track').open=matchMedia('(min-width:961px)').matches;
+starts.forEach((p,i)=>{p.id='part-'+(i+1);pick.add(new Option('অংশ '+bn(i+1)+' / '+bn(starts.length),i))});
+const topGap=()=>bar.offsetHeight+16;
+function go(p){if(p)window.scrollBy(0,p.getBoundingClientRect().top-topGap())}
+function sync(){
+ let i=starts.findLastIndex(p=>p.getBoundingClientRect().top<=topGap()+3);
+ pick.selectedIndex=Math.max(0,i);el('prev').disabled=i<=0;el('next').disabled=i===starts.length-1;
+ const box=story.getBoundingClientRect();
+ document.querySelector('progress').value=Math.max(0,Math.min(1,(topGap()-box.top)/Math.max(1,box.height-innerHeight+topGap())));
 }
-byId('less').onclick=()=>resize(-2);
-byId('more').onclick=()=>resize(2);
-byId('night').onclick=()=>document.body.classList.toggle('night');
-byId('resume').hidden=localStorage.getItem(key)===null;
-byId('save').onclick=()=>{
- const index=paragraphs.findIndex(p=>p.getBoundingClientRect().bottom>100);
- localStorage.setItem(key,Math.max(0,index));
- byId('resume').hidden=false;
- byId('save').textContent='রাখা হল ✓';
-};
-byId('resume').onclick=()=>{
- const p=paragraphs[Number(localStorage.getItem(key))];
- if(p)window.scrollBy(0,p.getBoundingClientRect().top-document.querySelector('nav').offsetHeight-16);
-};
-</script></html>
-
-
+pick.onchange=()=>go(starts[pick.selectedIndex]);
+el('prev').onclick=()=>go(starts[pick.selectedIndex-1]);
+el('next').onclick=()=>go(starts[pick.selectedIndex+1]);
+const current=()=>ps.find(p=>p.getBoundingClientRect().bottom>topGap())||ps.at(-1);
+let size=Number(get('reader-size'))||20;
+function resize(d){const p=current(),keep=story.getBoundingClientRect().top<topGap();size=Math.min(34,Math.max(16,size+d));story.style.fontSize=size+'px';if(d){store('reader-size',size);if(keep)go(p)}sync()}
+el('less').onclick=()=>resize(-2);el('more').onclick=()=>resize(2);
+document.body.classList.toggle('night',get('reader-night')==='1');
+el('night').onclick=()=>store('reader-night',document.body.classList.toggle('night')?'1':'0');
+const key='last-table-story-1';
+el('resume').hidden=get(key)===null;
+el('save').onclick=()=>{if(store(key,ps.indexOf(current()))){el('resume').hidden=false;note('এই ব্রাউজারে বুকমার্ক রাখা হয়েছে।')}else note('এই ব্রাউজারে বুকমার্ক রাখা গেল না।')};
+el('resume').onclick=()=>go(ps[Number(get(key))]);
+story.oncontextmenu=e=>{if(e.pointerType==='touch'||e.target.closest('a')||(!e.clientX&&!e.clientY))return;e.preventDefault();note('© The Last Table · বন্ধুদের সঙ্গে গল্পের লিঙ্ক শেয়ার করুন।')};
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('load',sync);resize(0);</script></html>
