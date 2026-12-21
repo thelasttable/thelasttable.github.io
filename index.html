@@ -2692,7 +2692,7 @@ if(location.protocol==='https:'){
  }catch(e){if(e.name!=='AbortError')prompt('গল্পের লিঙ্ক',url)}
  };
 }
-</script><footer style="max-width:680px;margin:3em auto;padding:2em 6vw;border-top:1px solid #ba9659;font-size:16px">© 2026 The Last Table<br>বিনামূল্যে পড়ুন। বন্ধুদের সঙ্গে এই পাতার লিঙ্ক শেয়ার করুন। পুনঃপ্রকাশের আগে লিখিত অনুমতি নিন। <a style="color:inherit" href="LICENSE.txt">ব্যবহারের শর্ত</a></footer><script>const el=id=>document.getElementById(id),story=document.querySelector('article'),bar=document.querySelector('nav');
+</script><footer style="max-width:680px;margin:3em auto;padding:2em 6vw;border-top:1px solid #ba9659;font-size:16px">© 2026 The Last Table<br>বিনামূল্যে পড়ুন। বন্ধুদের সঙ্গে এই পাতার লিঙ্ক শেয়ার করুন। পুনঃপ্রকাশের আগে লিখিত অনুমতি নিন। <a style="color:inherit" href="LICENSE.txt">ব্যবহারের শর্ত</a><br><button id="prefs">পরিসংখ্যানের পছন্দ বদলান</button></footer><script>const el=id=>document.getElementById(id),story=document.querySelector('article'),bar=document.querySelector('nav');
 const ps=[...story.querySelectorAll('p')],starts=[ps[0],...story.querySelectorAll('hr+p')],pick=el('part');
 const bn=n=>n.toLocaleString('bn-IN');
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
@@ -2720,7 +2720,77 @@ document.body.classList.toggle('night',get('reader-night')==='1');
 el('night').onclick=()=>store('reader-night',document.body.classList.toggle('night')?'1':'0');
 const key='last-table-story-1';
 el('resume').hidden=get(key)===null;
-el('save').onclick=()=>{if(store(key,ps.indexOf(current()))){el('resume').hidden=false;note('এই ব্রাউজারে বুকমার্ক রাখা হয়েছে।')}else note('এই ব্রাউজারে বুকমার্ক রাখা গেল না।')};
+el('save').onclick=()=>{if(store(key,ps.indexOf(current()))){document.dispatchEvent(new Event('bookmarkSaved'));el('resume').hidden=false;note('এই ব্রাউজারে বুকমার্ক রাখা হয়েছে।')}else note('এই ব্রাউজারে বুকমার্ক রাখা গেল না।')};
 el('resume').onclick=()=>go(ps[Number(get(key))]);
 story.oncontextmenu=e=>{if(e.pointerType==='touch'||e.target.closest('a')||(!e.clientX&&!e.clientY))return;e.preventDefault();note('© The Last Table · বন্ধুদের সঙ্গে গল্পের লিঙ্ক শেয়ার করুন।')};
-addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('load',sync);resize(0);</script></html>
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('load',sync);resize(0);</script><style>
+#readerConsent{position:fixed;inset:auto 12px 12px;z-index:10;max-width:620px;margin:auto;padding:15px 20px;background:#10293e;color:#fff4d8;border:1px solid #bd9555;border-radius:14px;font:16px/1.55 'Nirmala UI',sans-serif;max-height:45vh;overflow:auto;box-shadow:0 6px 24px #081b3133}
+#readerConsent p{margin:0 0 10px}#readerConsent button{margin-right:8px;min-height:40px;border-color:#edc389}#readerConsent a{color:#ffcd80;text-underline-offset:3px}#prefs{margin-top:16px}
+</style>
+<section id="readerConsent" aria-label="পাঠের পরিসংখ্যান" hidden>
+<p>কতটা স্ক্রল করছেন, কতক্ষণ পাতাটি দেখছেন, বুকমার্ক রাখছেন কি না আর গানের লিঙ্কে ক্লিক করছেন কি না জানতে আমরা কি Google Analytics কুকি ব্যবহার করতে পারি? সম্মতি দিলে Google এই তথ্য, কোন লিঙ্ক থেকে এসেছেন ও আনুমানিক এলাকার তথ্য প্রক্রিয়া করবে। বিজ্ঞাপনের জন্য ব্যবহার করব না। <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">আরও জানুন</a></p>
+<button id="rejectStats">না, ধন্যবাদ</button><button id="allowStats">সম্মতি দিচ্ছি</button>
+</section>
+<script>
+(()=>{
+ if(location.origin!=='https://thelasttable.github.io')return;
+ const id='G-1J6F8HLKHB',pref='tlt-stats-v1',panel=el('readerConsent');
+ const disabled='ga-disable-'+id;
+ let enabled=false,loaded=false;
+ const seen=new Set();
+ function tag(){window.dataLayer.push(arguments)}
+ function send(name,params={}){if(enabled)tag('event',name,params)}
+ function depth(){
+  if(!enabled||document.hidden)return;
+  const box=story.getBoundingClientRect();
+  if(box.height<=0||box.top>=innerHeight)return;
+  const pct=100*(innerHeight-box.top)/box.height;
+  for(const n of [25,50,75,100]){
+   if(!seen.has(n)&&pct>=n){seen.add(n);send('story_depth_'+n,{percent_scrolled:n})}
+  }
+ }
+ function start(){
+  if(enabled)return;
+  enabled=true;window[disabled]=false;
+  if(loaded){depth();return}
+  loaded=true;
+  window.dataLayer=window.dataLayer||[];
+  tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  tag('js',new Date());
+  const clean=new URL(location.origin+'/'),q=new URLSearchParams(location.search);
+  const campaigns=['chup_katha_riri','chup_katha_nil'];
+  if(q.get('utm_source')==='youtube'&&campaigns.includes(q.get('utm_campaign'))){
+   clean.searchParams.set('utm_source','youtube');
+   clean.searchParams.set('utm_medium','organic_video');
+   clean.searchParams.set('utm_campaign',q.get('utm_campaign'));
+   if(['description','profile','comment'].includes(q.get('utm_content')))clean.searchParams.set('utm_content',q.get('utm_content'));
+  }
+  let ref='';
+  try{ref=new URL(document.referrer).origin+'/'}catch{}
+  tag('config',id,{page_location:clean.href,page_referrer:ref,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:location.hostname,cookie_expires:7776000,cookie_update:false});
+  const script=document.createElement('script');script.async=true;script.referrerPolicy='origin';
+  script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
+  depth();
+ }
+ function choose(yes){
+  const saved=store(pref,yes?'yes':'no');
+  if(yes)start();
+  else {
+   enabled=false;window[disabled]=true;
+   for(const name of ['_ga','_ga_1J6F8HLKHB'])for(const domain of ['','; Domain='+location.hostname])document.cookie=name+'=; Path=/; Max-Age=0'+domain;
+  }
+  panel.hidden=true;
+  if(!saved)note('এই পছন্দ শুধু এই পাতায় কার্যকর থাকবে।');
+ }
+ el('prefs').onclick=()=>{panel.hidden=false;el('rejectStats').focus({preventScroll:true})};
+ el('allowStats').onclick=()=>choose(true);
+ el('rejectStats').onclick=()=>choose(false);
+ document.addEventListener('bookmarkSaved',()=>send('story_bookmark'));
+ document.querySelectorAll('a.listen').forEach(a=>a.addEventListener('click',()=>send('story_song_click',{song:'chup_katha_riri',placement:a.closest('header')?'header':a.closest('#rail')?'sidebar':'ending'})));
+ addEventListener('scroll',depth,{passive:true});
+ addEventListener('visibilitychange',depth);
+ addEventListener('storage',e=>{if(e.key===pref||e.key===null){if(get(pref)!=='yes'){enabled=false;window[disabled]=true}}});
+ if(get(pref)==='yes')start();
+ else if(get(pref)!=='no')panel.hidden=false;
+})();
+</script></html>
