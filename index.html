@@ -297,7 +297,7 @@ if(location.protocol==='https:'){
  }catch(e){if(e.name!=='AbortError')prompt('গল্পের লিঙ্ক',url)}
  };
 }
-</script><footer style="max-width:680px;margin:3em auto;padding:2em 6vw;border-top:1px solid #ba9659;font-size:16px">© 2026 The Last Table<br>বিনামূল্যে পড়ুন। বন্ধুদের সঙ্গে এই পাতার লিঙ্ক শেয়ার করুন। পুনঃপ্রকাশের আগে লিখিত অনুমতি নিন। <a style="color:inherit" href="LICENSE.txt">ব্যবহারের শর্ত</a><br><button id="prefs">পরিসংখ্যানের পছন্দ বদলান</button></footer><script>const el=id=>document.getElementById(id),story=document.querySelector('article'),bar=document.querySelector('nav');
+</script><footer style="max-width:680px;margin:3em auto;padding:2em 6vw;border-top:1px solid #ba9659;font-size:16px"><a href="https://www.facebook.com/lastcafeliterature" target="_blank" rel="noopener" style="display:inline-block;padding:.65em 0;color:inherit">ফেসবুকে দ্য লাস্ট ক্যাফে · <span lang="en">The Last Cafe ↗</span></a><br>© 2026 The Last Table<br>বিনামূল্যে পড়ুন। বন্ধুদের সঙ্গে এই পাতার লিঙ্ক শেয়ার করুন। পুনঃপ্রকাশের আগে লিখিত অনুমতি নিন। <a style="color:inherit" href="LICENSE.txt">ব্যবহারের শর্ত</a><br><button id="prefs">পরিসংখ্যানের পছন্দ বদলান</button></footer><script>const el=id=>document.getElementById(id),story=document.querySelector('article'),bar=document.querySelector('nav');
 const ps=[...story.querySelectorAll('p')],starts=[ps[0],...story.querySelectorAll('hr+p')],pick=el('part');
 const bn=n=>n.toLocaleString('bn-IN');
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
