@@ -3,7 +3,7 @@
   const el = id => document.getElementById(id);
   const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const put = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-  const position = 'tlt-chhayabritta-01-p';
+  const position = document.body.dataset.position || 'tlt-chhayabritta-01-p';
   const old = el('oldmark');
   if (old) {
     const refresh = () => { old.hidden = el('resume').hidden; };
