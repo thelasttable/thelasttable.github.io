@@ -9,3 +9,12 @@ article :is(a, button, input, textarea) {
   -webkit-user-select: auto;
   user-select: auto;
 }
+.rights {
+  margin: 2.5em auto 1.5em;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25em;
+  font: 16px/1.85 Path, sans-serif;
+  color: var(--muted);
+}
+.rights strong {color:var(--ink)}
+.rights a {text-decoration:underline;text-underline-offset:.25em}
