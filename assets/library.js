@@ -6,17 +6,17 @@
   const position = document.body.dataset.position || 'tlt-chhayabritta-01-p';
   const old = el('oldmark');
   if (old) {
-    const refresh = () => { old.hidden = el('resume').hidden; };
+    const refresh = () => { old.hidden = get('last-table-story-1') === null; };
     refresh();
-    new MutationObserver(refresh).observe(el('resume'), { attributes: true });
-    old.onclick = event => { event.preventDefault(); el('resume').click(); };
+    addEventListener('pageshow', refresh);
+    addEventListener('storage', refresh);
   }
   const mark = el('newmark');
   if (mark) {
     const original = mark.getAttribute('href');
     const refresh = () => {
       const last = get('tlt-chhayabritta-last');
-      const id = ['02','03'].includes(last) ? last : '01';
+      const id = ['02','03','04','05'].includes(last) ? last : '01';
       mark.href = original.replace('01/#resume', id + '/#resume');
       mark.hidden = get('tlt-chhayabritta-' + id + '-p') === null;
     };
