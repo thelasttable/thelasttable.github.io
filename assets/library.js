@@ -13,7 +13,13 @@
   }
   const mark = el('newmark');
   if (mark) {
-    const refresh = () => { mark.hidden = get(position) === null; };
+    const original = mark.getAttribute('href');
+    const refresh = () => {
+      const last = get('tlt-chhayabritta-last');
+      const id = ['02','03'].includes(last) ? last : '01';
+      mark.href = original.replace('01/#resume', id + '/#resume');
+      mark.hidden = get('tlt-chhayabritta-' + id + '-p') === null;
+    };
     refresh();
     addEventListener('pageshow', refresh);
     addEventListener('storage', refresh);
@@ -66,7 +72,10 @@
   resume.onclick = restore;
   let timer;
   function remember() {
-    if (prose.getBoundingClientRect().top <= offset() + 1) put(position, current());
+    if (prose.getBoundingClientRect().top <= offset() + 1) {
+      put(position, current());
+      if (document.body.dataset.chapter) put('tlt-chhayabritta-last', document.body.dataset.chapter);
+    }
   }
   addEventListener('scroll', () => {
     update();
