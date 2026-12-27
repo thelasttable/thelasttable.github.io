@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="assets/library.css">
 <style>.books .feature{grid-column:1/-1;display:grid;grid-template-columns:32% 1fr;align-items:center;background:#f4ead7}.feature .art{height:auto}.feature .actions{margin-top:12px}@media(max-width:700px){.books .feature{display:block}}</style><link rel="stylesheet" href="assets/reading-guard.css"><script defer src="assets/reading-guard.js"></script><script>
 function routeStory(){
- if(/^#(?:story|part-[1-6]|resume)$/.test(location.hash)) location.replace('/ek-kap-abomination/'+location.search+location.hash);
+ if(/^#(?:story|part-(?:[1-9]|10)|resume)$/.test(location.hash)) location.replace('/ek-kap-abomination/'+location.search+location.hash);
 }
 routeStory(); addEventListener('hashchange',routeStory);
 </script></head><body><section class="shelf" id="library" aria-label="সাহিত্যসম্ভার"><div class="wrap">
@@ -35,7 +35,7 @@ routeStory(); addEventListener('hashchange',routeStory);
 <div class="copy"><div class="kicker">ব্যঙ্গাত্মক ছোটগল্প · The Last Cafe</div><h3>একজন ভদ্রলোকের সন্ধানে</h3>
 <p>পাড়ায় আপনাকে সবাই ভদ্রলোক বলে জানেন। কথাটা শুনে খুশি হওয়ার আগে একবার জেনে নিন, কাজটা কী।</p><div class="actions"><a class="cta" href="ekjon-bhodroloker-sondhane/">গল্প পড়ুন →</a></div></div></div>
 <div class="book"><a href="ek-kap-abomination/" aria-label="এক কাপ অ্যাবোমিনেশন পড়ুন"><img class="art" src="two-cups.jpg" alt="জানলার ধারে দুটো কফির কাপ"></a>
-<div class="copy"><div class="kicker"><span class="genre" lang="en">Contemporary Fiction</span> · ধারাবাহিক · ৬টি পর্ব</div><h3>এক কাপ অ্যাবোমিনেশন</h3>
+<div class="copy"><div class="kicker"><span class="genre" lang="en">Contemporary Fiction</span> · ধারাবাহিক · ১০টি পর্ব</div><h3>এক কাপ অ্যাবোমিনেশন</h3>
 <p>বৃষ্টির দিনে পার্ক স্ট্রিটের এক ক্যাফেতে রিরি আর নীলের দেখা। জানলার ধারে শেষ টেবিলটা ঘিরে শুরু এক গল্প।</p>
 <div class="actions"><a class="cta" href="ek-kap-abomination/">গল্প পড়ুন →</a><a hidden id="oldmark" href="ek-kap-abomination/#resume">বুকমার্ক থেকে পড়ুন</a></div></div></div>
 <div class="book"><a href="chhayabritta/" aria-label="ছায়াবৃত্ত খুলুন"><img class="art city" src="assets/river.jpg" alt="বৃষ্টির রাতে হাওড়া ব্রিজের সামনে এক পথিক"></a>
